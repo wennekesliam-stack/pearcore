@@ -485,7 +485,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     if(e.isShiftClick()||e.getClick()==ClickType.NUMBER_KEY||e.getClick()==ClickType.SWAP_OFFHAND||e.getClick()==ClickType.DOUBLE_CLICK){e.setCancelled(true);return;}
     if(e.getClickedInventory()!=inv)return;
     e.setCancelled(true);int slot=e.getRawSlot();
-    if(slot==45){Bukkit.getScheduler().runTask(this,p::closeInventory);return;}
+    if(slot==45){Bukkit.getScheduler().runTask(this, (Runnable) p::closeInventory);return;}
     if(slot==53){
       double payout=value(inv);
       if(payout<=0){msg(p,"&cLeg eerst items in het menu.");return;}
@@ -494,7 +494,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
       if(!response.transactionSuccess()){msg(p,"&cUitbetaling mislukt. Items blijven van jou.");return;}
       for(int i=0;i<45;i++)inv.setItem(i,null);
       msg(p,"&aVerkocht! Ontvangen: &2$"+format(payout));
-      Bukkit.getScheduler().runTask(this,p::closeInventory);return;
+    Bukkit.getScheduler().runTask(this, (Runnable) p::closeInventory);return;
     }
     if(slot>=45)return;
     ItemStack current=inv.getItem(slot),cursor=p.getItemOnCursor();
