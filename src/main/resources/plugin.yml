@@ -1,83 +1,34 @@
 name: PearCore
-version: 1.4.0
-main: nl.pearsmp.PearCore
+version: '2.0.0'
+main: net.pearsmp.core.PearCore
 api-version: '1.21'
 author: PearSMP
 softdepend: [Vault]
+description: PearSMP homes, marketplaces, shop, teleports and guide.
 commands:
-  pearsmp:
-    description: Open PearSMP main menu
-  pmenu:
-    description: Open PearSMP main menu
-  sell:
-    description: Direct sell GUI voor items
-  psell:
-    description: PearSMP sell zonder conflicten
-  renamehome:
-    description: Rename Home
-  homeicon:
-    description: Set Home Icon
-  sethome:
-    description: Create a home
-    usage: /sethome [naam]
-  home:
-    description: Teleport to a home
-    usage: /home [naam]
-  delhome:
-    description: Delete a home
-    usage: /delhome [naam]
-  homes:
-    description: View homes
-  psethome:
-    description: PearSMP sethome zonder conflicten
-  phome:
-    description: PearSMP home zonder conflicten
-  pdelhome:
-    description: PearSMP delhome zonder conflicten
-  phomes:
-    description: PearSMP homes zonder conflicten
-  sellorder:
-    description: Sell held item
-    usage: /sellorder <prijs>
-  orders:
-    description: View own listings
-  ah:
-    description: Open Auction House
-  rtp:
-    description: Random teleport (met wachtrij)
-  rtpq:
-    description: Teleporteer veilig na wachttijd
-  rtpcancel:
-    description: Cancel RTP
-  tpa:
-    description: Request teleport to a player
-  tpahere:
-    description: Request a player to teleport to you
-  tphere:
-    description: Teleport player to you (staff)
-  tpaccept:
-    description: Accept teleport request
-  tpdeny:
-    description: Deny teleport request
-  tpcancel:
-    description: Cancel outgoing teleport request
-  pback:
-    description: Ga terug naar vorige positie
-  shardshop:
-    description: Buy with Pear Shards
-  pearshop:
-    description: Open Pear Shop
-  pearshards:
-    description: View or manage Pear Shards
-  pearguide:
-    description: Open starter guide
+  home: {description: Open homes or teleport by name, aliases: [homes, phome]}
+  sethome: {description: Create/modify home}
+  delhome: {description: Delete home}
+  renamehome: {description: Rename home}
+  homeicon: {description: Set home icon from held item}
+  ah: {description: Auction House, aliases: [auctionhouse]}
+  ahsell: {description: List held item in Auction House}
+  ahcancel: {description: Cancel your AH listing}
+  orders: {description: Community buy orders}
+  sell: {description: Sell items to PearSMP}
+  shop: {description: Classic PearSMP shop}
+  shard: {description: Shards and shard shop, aliases: [shards, shardshop]}
+  rtp: {description: Instant random teleport}
+  rtpq: {description: RTP queue}
+  rtpcancel: {description: Cancel queued RTP}
+  tpa: {description: Ask to teleport to player}
+  tpahere: {description: Ask player to teleport to you}
+  tpaccept: {description: Accept teleport request}
+  tpdeny: {description: Deny teleport request}
+  tpcancel: {description: Cancel outgoing teleport request}
+  tphere: {description: Staff teleport player to you, permission: pearcore.staff}
+  pearguide: {description: Open server guide, aliases: [pearsmp, menu]}
+  pearadmin: {description: Give shards, permission: pearcore.admin}
 permissions:
-  pearsmp.admin:
-    description: Pear Shards beheren
-    default: op
-  pearsmp.staff:
-    description: Up to 90 homes
-    default: op
-  pearsmp.use:
-    description: Player commands
-    default: true
+  pearcore.staff: {default: op}
+  pearcore.admin: {default: op}

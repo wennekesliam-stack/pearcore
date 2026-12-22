@@ -1,39 +1,77 @@
+# PearSMP - edit prices and settings then restart
 homes:
   normal-limit: 10
   staff-limit: 90
-  teleport-delay-seconds: 3
-  max-name-length: 20
-market:
-  max-listings-per-player: 12
-  max-price: 1000000000000
-  menu-title: '&2&lPearSMP &8| &aAuction House'
-messages:
-  prefix: '&a&lPearSMP &8» &f'
-instant-sell:
-  default-unit-price: 1.0
-  ah-payout-fraction: 0.60
-  prices:
-    DIAMOND: 80.0
-    EMERALD: 45.0
-    NETHERITE_INGOT: 300.0
-    IRON_INGOT: 7.0
-    GOLD_INGOT: 12.0
-    ANCIENT_DEBRIS: 250.0
-    ELYTRA: 1000.0
+  teleport-delay-seconds: 0
 rtp:
-  warmup-seconds: 5
-  cooldown-seconds: 60
-  min-radius: 350
-  max-radius: 2500
+  minimum-distance: 350
+  maximum-distance: 4500
+  cooldown-seconds: 120
+  queue-seconds: 3
+  attempts: 45
+shop:
+  # Approximate, independent PearSMP prices. Not official DonutSMP prices.
+  end:
+    ENDER_CHEST: 500
+    ENDER_PEARL: 75
+    END_STONE: 8
+    DRAGON_BREATH: 1000
+    SHULKER_SHELL: 350
+    SHULKER_BOX: 800
+  nether:
+    BLAZE_ROD: 150
+    NETHER_WART: 96
+    GLOWSTONE_DUST: 15
+    MAGMA_CREAM: 96
+    GHAST_TEAR: 350
+    SOUL_SAND: 50
+    CRYING_OBSIDIAN: 150
+  gear:
+    OBSIDIAN: 100
+    END_CRYSTAL: 350
+    RESPAWN_ANCHOR: 1000
+    TOTEM_OF_UNDYING: 1500
+    GOLDEN_APPLE: 250
+    EXPERIENCE_BOTTLE: 100
+  food:
+    POTATO: 40
+    SWEET_BERRIES: 35
+    MELON_SLICE: 20
+    CARROT: 40
+    APPLE: 25
+    COOKED_CHICKEN: 48
+    COOKED_BEEF: 35
+    GOLDEN_CARROT: 120
+sell:
+  # /sell prices use lowest AH ask per item * share, with fallback below.
+  auction-share: 0.65
+  minimum-ask-count: 1
+  fallback:
+    COBBLESTONE: 0.1
+    STONE: 0.15
+    DIRT: 0.05
+    OAK_LOG: 1.25
+    IRON_INGOT: 5
+    GOLD_INGOT: 9
+    DIAMOND: 42
+    EMERALD: 20
+    NETHERITE_INGOT: 450
+    WHEAT: 1
+    POTATO: 1
+    CARROT: 1
+    SUGAR_CANE: 0.70
+    BONE: 0.50
+    ROTTEN_FLESH: 0.25
+    ENDER_PEARL: 12
 shard-shop:
-  # Product 0-5: zombie, skeleton, creeper, blaze, iron golem, pig spawners.
-  # Product 6-7: diamond, netherite ingot.
-  prices:
-    '0': 200
-    '1': 250
-    '2': 400
-    '3': 600
-    '4': 1800
-    '5': 250
-    '6': 80
-    '7': 500
+  ZOMBIE: 500
+  SKELETON: 650
+  SPIDER: 600
+  CREEPER: 800
+  BLAZE: 1200
+  IRON_GOLEM: 1800
+  COW: 400
+  PIG: 300
+  ZOMBIFIED_PIGLIN: 900
+shards-playtime-per-10m: 1
+welcome-book: true
