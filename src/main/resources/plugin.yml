@@ -1,33 +1,33 @@
 name: PearCore
-version: 1.2.0
+version: 1.4.0
 main: nl.pearsmp.PearCore
 api-version: '1.21'
 author: PearSMP
 softdepend: [Vault]
 commands:
   pearsmp:
-    description: Open PearSMP hoofdmenu
+    description: Open PearSMP main menu
   pmenu:
-    description: Open PearSMP hoofdmenu
+    description: Open PearSMP main menu
   sell:
     description: Direct sell GUI voor items
   psell:
     description: PearSMP sell zonder conflicten
   renamehome:
-    description: Home hernoemen
+    description: Rename Home
   homeicon:
-    description: Home-icoon wijzigen
+    description: Set Home Icon
   sethome:
-    description: Maak een home
+    description: Create a home
     usage: /sethome [naam]
   home:
-    description: Teleporteer naar een home
+    description: Teleport to a home
     usage: /home [naam]
   delhome:
-    description: Verwijder een home
+    description: Delete a home
     usage: /delhome [naam]
   homes:
-    description: Bekijk homes
+    description: View homes
   psethome:
     description: PearSMP sethome zonder conflicten
   phome:
@@ -37,16 +37,47 @@ commands:
   phomes:
     description: PearSMP homes zonder conflicten
   sellorder:
-    description: Plaats vastgehouden item te koop
+    description: Sell held item
     usage: /sellorder <prijs>
   orders:
-    description: Bekijk eigen actieve listings
+    description: View own listings
   ah:
-    description: Open veilinghuis
+    description: Open Auction House
+  rtp:
+    description: Random teleport (met wachtrij)
+  rtpq:
+    description: Teleporteer veilig na wachttijd
+  rtpcancel:
+    description: Cancel RTP
+  tpa:
+    description: Request teleport to a player
+  tpahere:
+    description: Request a player to teleport to you
+  tphere:
+    description: Teleport player to you (staff)
+  tpaccept:
+    description: Accept teleport request
+  tpdeny:
+    description: Deny teleport request
+  tpcancel:
+    description: Cancel outgoing teleport request
+  pback:
+    description: Ga terug naar vorige positie
+  shardshop:
+    description: Buy with Pear Shards
+  pearshop:
+    description: Open Pear Shop
+  pearshards:
+    description: View or manage Pear Shards
+  pearguide:
+    description: Open starter guide
 permissions:
+  pearsmp.admin:
+    description: Pear Shards beheren
+    default: op
   pearsmp.staff:
-    description: Maximaal 90 homes
+    description: Up to 90 homes
     default: op
   pearsmp.use:
-    description: Spelercommands
+    description: Player commands
     default: true
