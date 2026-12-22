@@ -1,0 +1,52 @@
+name: PearCore
+version: 1.2.0
+main: nl.pearsmp.PearCore
+api-version: '1.21'
+author: PearSMP
+softdepend: [Vault]
+commands:
+  pearsmp:
+    description: Open PearSMP hoofdmenu
+  pmenu:
+    description: Open PearSMP hoofdmenu
+  sell:
+    description: Direct sell GUI voor items
+  psell:
+    description: PearSMP sell zonder conflicten
+  renamehome:
+    description: Home hernoemen
+  homeicon:
+    description: Home-icoon wijzigen
+  sethome:
+    description: Maak een home
+    usage: /sethome [naam]
+  home:
+    description: Teleporteer naar een home
+    usage: /home [naam]
+  delhome:
+    description: Verwijder een home
+    usage: /delhome [naam]
+  homes:
+    description: Bekijk homes
+  psethome:
+    description: PearSMP sethome zonder conflicten
+  phome:
+    description: PearSMP home zonder conflicten
+  pdelhome:
+    description: PearSMP delhome zonder conflicten
+  phomes:
+    description: PearSMP homes zonder conflicten
+  sellorder:
+    description: Plaats vastgehouden item te koop
+    usage: /sellorder <prijs>
+  orders:
+    description: Bekijk eigen actieve listings
+  ah:
+    description: Open veilinghuis
+permissions:
+  pearsmp.staff:
+    description: Maximaal 90 homes
+    default: op
+  pearsmp.use:
+    description: Spelercommands
+    default: true

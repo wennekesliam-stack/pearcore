@@ -1,0 +1,22 @@
+homes:
+  normal-limit: 10
+  staff-limit: 90
+  teleport-delay-seconds: 3
+  max-name-length: 20
+market:
+  max-listings-per-player: 12
+  max-price: 1000000000000
+  menu-title: '&2&lPearSMP &8| &aAuction House'
+messages:
+  prefix: '&a&lPearSMP &8» &f'
+instant-sell:
+  default-unit-price: 1.0
+  ah-payout-fraction: 0.60
+  prices:
+    DIAMOND: 80.0
+    EMERALD: 45.0
+    NETHERITE_INGOT: 300.0
+    IRON_INGOT: 7.0
+    GOLD_INGOT: 12.0
+    ANCIENT_DEBRIS: 250.0
+    ELYTRA: 1000.0
