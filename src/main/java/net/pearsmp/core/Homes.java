@@ -17,7 +17,7 @@ final class Homes {
     private String base(Player p){return "players."+p.getUniqueId()+".homes";}
     private String path(Player p,String name){return base(p)+"."+name.toLowerCase(Locale.ROOT);}
     private List<String> names(Player p){ ConfigurationSection s=data.getConfigurationSection(base(p)); return s==null?new ArrayList<>():new ArrayList<>(s.getKeys(false)); }
-    private boolean valid(String v){return v.matches("[a-zA-Z0-9_-]{1,20}");}
+    private String nextName(Player p){int n=1;while(data.contains(path(p,"Home"+n)))n++;return "Home"+n;}
     void command(Player p,String command,String[] args){
         String name=args.length>0?args[0]:"";
         switch(command){
@@ -90,7 +90,7 @@ final class Homes {
         m.frame();p.openInventory(m.inventory);
     }
     void click(Player p,PearCore.Menu m,String action,ClickType click){
-        if(action.equals("create")){core.ask(p,"&aType the new home name:",n->create(p,n));return;}
+        if(action.equals("create")){create(p,nextName(p));return;}
         if(action.equals("next")){menu(p,m.page+1);return;}
         if(action.equals("prev")){menu(p,m.page-1);return;}
         if(action.equals("iconnext")){picker(p,m.context,m.page+1);return;}
