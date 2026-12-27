@@ -24,6 +24,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     Shops shops;
     Travel travel;
     private final Map<UUID, Consumer<String>> chats = new ConcurrentHashMap<>();
+    private final Map<UUID,Long> killCooldowns = new ConcurrentHashMap<>();
     public static final String P = ChatColor.GREEN + "[PearSMP] " + ChatColor.GRAY;
 
        @Override public void onEnable() {
@@ -35,7 +36,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
             if (p != null) economy = p.getProvider();
         }
         homes = new Homes(this); market = new Market(this); shops = new Shops(this); travel = new Travel(this);
-        getServer().getScheduler().runTaskTimer(this, () -> shops.playtimeReward(), 12000L, 12000L);
+        getServer().getScheduler().runTaskTimer(this, () -> shops.playtimeReward(), 6000L, 6000L);
         for (String cmd : getDescription().getCommands().keySet()) {
             PluginCommand c = getCommand(cmd); if (c != null) c.setExecutor(this);
         }
@@ -131,6 +132,17 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     }
     static void give(Player p,ItemStack st) {
         for(ItemStack left:p.getInventory().addItem(st.clone()).values()) p.getWorld().dropItemNaturally(p.getLocation(),left);
+    }
+        @EventHandler public void reward(org.bukkit.event.entity.PlayerDeathEvent e) {
+        Player killer = e.getEntity().getKiller();
+        if (killer == null) return;
+        java.util.UUID victim = e.getEntity().getUniqueId();
+        long now = System.currentTimeMillis();
+        Long last = killCooldowns.get(victim);
+        if (last != null && now - last < 300000) return;
+        killCooldowns.put(victim, now);
+        shops.addShards(killer, 10);
+        PearCore.msg(killer, "&d+10 shards &7for the kill!");
     }
         @EventHandler public void placeShardSpawner(BlockPlaceEvent e) {
         ItemStack item = e.getItemInHand();
