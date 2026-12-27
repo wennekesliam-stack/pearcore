@@ -26,7 +26,8 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     private final Map<UUID, Consumer<String>> chats = new ConcurrentHashMap<>();
     public static final String P = ChatColor.GREEN + "[PearSMP] " + ChatColor.GRAY;
 
-    @Override public void onEnable() {
+       @Override public void onEnable() {
+        shardSpawnerKey = new NamespacedKey(this, "shard_spawner");
         saveDefaultConfig();
         getConfig().options().copyDefaults(true); saveConfig();
         if (getServer().getPluginManager().getPlugin("Vault") != null) {
@@ -130,6 +131,23 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     }
     static void give(Player p,ItemStack st) {
         for(ItemStack left:p.getInventory().addItem(st.clone()).values()) p.getWorld().dropItemNaturally(p.getLocation(),left);
+    }
+        @EventHandler public void placeShardSpawner(BlockPlaceEvent e) {
+        ItemStack item = e.getItemInHand();
+        if (item.getType() != Material.SPAWNER) return;
+        ItemMeta im = item.getItemMeta();
+        if (im == null || !im.getPersistentDataContainer().has(shardSpawnerKey, org.bukkit.persistence.PersistentDataType.BYTE)) return;
+        if (!(e.getBlockPlaced().getState() instanceof TileState)) return;
+        TileState state = (TileState) e.getBlockPlaced().getState();
+        state.getPersistentDataContainer().set(shardSpawnerKey, org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
+        state.update();
+    }
+    @EventHandler(ignoreCancelled = true) public void blockShardSpawnerMobs(SpawnerSpawnEvent e) {
+        org.bukkit.block.CreatureSpawner spawner = e.getSpawner();
+        if (spawner == null) return;
+        if (spawner.getPersistentDataContainer().has(shardSpawnerKey, org.bukkit.persistence.PersistentDataType.BYTE)) {
+            e.setCancelled(true);
+        }
     }
     @EventHandler public void join(PlayerJoinEvent e) {
         Player p=e.getPlayer();
