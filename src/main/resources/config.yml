@@ -73,5 +73,5 @@ shard-shop:
   COW: 400
   PIG: 300
   ZOMBIFIED_PIGLIN: 900
-shards-playtime-per-10m: 1
+shards-playtime-per-5m: 2
 welcome-book: true
