@@ -98,6 +98,25 @@ final class Market {
         if((page+1)*45<ids.size())m.button(53,PearCore.icon(Material.ARROW,"&aNext"),"ordersnext");
         m.frame();p.openInventory(m.inventory);
     }
+        void catalog(Player p,int page){
+        List<String> ids=new ArrayList<>();ConfigurationSection sec=core.getConfig().getConfigurationSection("sell.fallback");
+        if(sec!=null)ids.addAll(sec.getKeys(false));Collections.sort(ids);
+        int last=Math.max(0,(ids.size()-1)/45);page=Math.max(0,Math.min(page,last));
+        PearCore.Menu m=new PearCore.Menu("ordercatalog","",page,6,"&2&lPearSMP &8| &aChoose Item");
+        for(int i=page*45;i<Math.min(ids.size(),(page+1)*45);i++){
+            Material mat=Material.matchMaterial(ids.get(i));if(mat==null)continue;
+            m.button(i-page*45,PearCore.icon(mat,"&a"+mat.name().replace('_',' '),"&7Click to start an order"),"catalogpick:"+mat.name());
+        }
+        if(page>0)m.button(45,PearCore.icon(Material.ARROW,"&aPrevious"),"catalogprev");
+        m.button(49,PearCore.icon(Material.BARRIER,"&cBack to Orders"),"catalogback");
+        if(page<last)m.button(53,PearCore.icon(Material.ARROW,"&aNext"),"catalognext");
+        m.frame();p.openInventory(m.inventory);
+    }
+    void draftFromCatalog(Player p,Material mat){
+        double basis=core.getConfig().getDouble("sell.fallback."+mat.name(),10);
+        drafts.put(p.getUniqueId(),new Draft(mat,1,Math.max(0.01,Math.round(basis*100.0)/100.0)));
+        draftMenu(p);
+    }
     void draft(Player p){
         ItemStack hand=p.getInventory().getItemInMainHand();
         if(hand.getType().isAir()||!hand.getType().isItem()){PearCore.msg(p,"Hold a sample of the item you want to order.");return;}
