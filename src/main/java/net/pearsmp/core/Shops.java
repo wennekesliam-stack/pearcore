@@ -17,16 +17,17 @@ final class Shops {
     Shops(PearCore c){core=c;data=c.load("shards-v2.yml");}
     void save(){core.save("shards-v2.yml",data);}
     void playtimeReward(){
-        int reward=core.getConfig().getInt("shards-playtime-per-10m",1);
+        int reward=core.getConfig().getInt("shards-playtime-per-5m",2);
         if(reward<=0)return;
         for(Player p:Bukkit.getOnlinePlayers()){
             long next=(long)balance(p)+reward;
             data.set("balances."+p.getUniqueId(),Math.min(2000000000L,next));
-            PearCore.msg(p,"&d+"+reward+" shards &7for 10 minutes of playtime!");
+            PearCore.msg(p,"&d+"+reward+" shards &7for 5 minutes of playtime!");
         }
         save();
     }
     int balance(Player p){return data.getInt("balances."+p.getUniqueId(),0);}
+    void addShards(Player p,int amt){data.set("balances."+p.getUniqueId(),Math.min(2000000000L,balance(p)+amt));save();}
     void command(Player p,String command,String[] args){
         if(command.equals("shop")){main(p);return;}
         if(args.length>0 && args[0].equalsIgnoreCase("balance")){PearCore.msg(p,"Your shards: &d"+balance(p));return;}
