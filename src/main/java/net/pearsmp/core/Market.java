@@ -93,7 +93,7 @@ final class Market {
             m.button(i-page*45,PearCore.icon(mat,"&a"+mat.name().replace('_',' '),"&7Wanted: &f"+qty+" items","&7Buyer pays: &a"+PearCore.money(total),"&7Click: fulfill from inventory","&7Right-click own: cancel and refund"),"fulfill:"+id);
         }
         m.button(47,PearCore.icon(Material.CHEST,"&a&lClaim purchases","&7Collect items from filled orders"),"claim");
-        m.button(49,PearCore.icon(Material.WRITABLE_BOOK,"&a&lCreate Buy Order","&7Hold ONE sample item","&7Click to choose quantity and price"),"ordercreate");
+        m.button(49,PearCore.icon(Material.WRITABLE_BOOK,"&a&lCreate Buy Order","&7Click to choose an item","&7Then set quantity and price"),"ordercreate");
         if(page>0)m.button(45,PearCore.icon(Material.ARROW,"&aPrevious"),"ordersprev");
         if((page+1)*45<ids.size())m.button(53,PearCore.icon(Material.ARROW,"&aNext"),"ordersnext");
         m.frame();p.openInventory(m.inventory);
@@ -247,7 +247,11 @@ final class Market {
             core.ask(p,"&aEnter the TOTAL auction price:",text->list(p,amount(text)));return;
         }
         if(action.equals("claim")){deliver(p);orders(p,0);return;}
-        if(action.equals("ordercreate")){draft(p);return;}
+        if(action.equals("ordercreate")){catalog(p,0);return;}
+if(action.equals("catalognext")){catalog(p,m.page+1);return;}
+if(action.equals("catalogprev")){catalog(p,m.page-1);return;}
+if(action.equals("catalogback")){orders(p,0);return;}
+if(action.startsWith("catalogpick:")){Material mat=Material.matchMaterial(action.substring(12));if(mat!=null)draftFromCatalog(p,mat);return;}
         if(action.equals("orderconfirm")){createOrder(p);return;}
         if(action.equals("qtminus")||action.equals("qtplus")||action.equals("prminus")||action.equals("prplus")){updateDraft(p,action);return;}
         if(action.startsWith("buy:")){buy(p,action.substring(4),click);return;}
