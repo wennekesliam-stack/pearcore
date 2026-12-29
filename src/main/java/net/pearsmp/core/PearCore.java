@@ -25,6 +25,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     Market market;
     Shops shops;
     Travel travel;
+    NamespacedKey shardSpawnerKey;
     FakeStash fakestash;
     private final Map<UUID, Consumer<String>> chats = new ConcurrentHashMap<>();
     private final Map<UUID,Long> killCooldowns = new ConcurrentHashMap<>();
