@@ -18,6 +18,7 @@ final class Homes {
     private String path(Player p,String name){return base(p)+"."+name.toLowerCase(Locale.ROOT);}
     private List<String> names(Player p){ ConfigurationSection s=data.getConfigurationSection(base(p)); return s==null?new ArrayList<>():new ArrayList<>(s.getKeys(false)); }
     private String nextName(Player p){int n=1;while(data.contains(path(p,"Home"+n)))n++;return "Home"+n;}
+    private boolean valid(String v){return v.matches("[a-zA-Z0-9_-]{1,20}");}
     void command(Player p,String command,String[] args){
         String name=args.length>0?args[0]:"";
         switch(command){
