@@ -23,6 +23,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
     Market market;
     Shops shops;
     Travel travel;
+    FakeStash fakestash;
     private final Map<UUID, Consumer<String>> chats = new ConcurrentHashMap<>();
     private final Map<UUID,Long> killCooldowns = new ConcurrentHashMap<>();
     public static final String P = ChatColor.GREEN + "[PearSMP] " + ChatColor.GRAY;
@@ -35,7 +36,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
             RegisteredServiceProvider<Economy> p = getServer().getServicesManager().getRegistration(Economy.class);
             if (p != null) economy = p.getProvider();
         }
-        homes = new Homes(this); market = new Market(this); shops = new Shops(this); travel = new Travel(this);
+        homes = new Homes(this); market = new Market(this); shops = new Shops(this); travel = new Travel(this); fakestash = new FakeStash(this);
         getServer().getScheduler().runTaskTimer(this, () -> shops.playtimeReward(), 6000L, 6000L);
         for (String cmd : getDescription().getCommands().keySet()) {
             PluginCommand c = getCommand(cmd); if (c != null) c.setExecutor(this);
@@ -187,6 +188,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
           case "rtp", "rtpq", "rtpcancel", "tpa", "tpahere", "tpaccept", "tpdeny", "tpcancel", "tphere" -> travel.command(p,cmd,args);
           case "pearguide" -> guide(p);
           case "pearadmin" -> shops.admin(p,args);
+          case "fakestash" -> fakestash.command(p,cmd,args);
           default -> msg(p,"Unknown command.");
         }
         return true;
