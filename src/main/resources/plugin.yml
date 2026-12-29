@@ -29,7 +29,7 @@ commands:
   tphere: {description: Staff teleport player to you, permission: pearcore.staff}
   pearguide: {description: Open server guide, aliases: [pearsmp, menu]}
   pearadmin: {description: Give shards, permission: pearcore.admin}
-    fakestash: {description: Place or remove a fake stash for catching cheaters, permission: pearcore.staff}
+  fakestash: {description: Place or remove a fake stash for catching cheaters, permission: pearcore.staff}
 permissions:
   pearcore.staff: {default: op}
   pearcore.admin: {default: op}
