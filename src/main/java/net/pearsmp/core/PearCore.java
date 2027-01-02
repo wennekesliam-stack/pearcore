@@ -18,7 +18,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import org.bukkit.block.TileState;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.entity.SpawnerSpawnEvent;
 public final class PearCore extends JavaPlugin implements Listener, CommandExecutor {
     Economy economy;
     Homes homes;
@@ -45,6 +44,10 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
             PluginCommand c = getCommand(cmd); if (c != null) c.setExecutor(this);
         }
         getServer().getPluginManager().registerEvents(this, this);
+        if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            new ShardsExpansion(this).register();
+            getLogger().info("PlaceholderAPI hook active: %pearcore_shards%");
+        }
         getLogger().info("PearCore 2.0.0 enabled; economy: " + (economy != null));
     }
     @Override public void onDisable() { homes.save(); market.save(); shops.save(); }
@@ -158,13 +161,7 @@ public final class PearCore extends JavaPlugin implements Listener, CommandExecu
         state.getPersistentDataContainer().set(shardSpawnerKey, org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
         state.update();
     }
-    @EventHandler(ignoreCancelled = true) public void blockShardSpawnerMobs(SpawnerSpawnEvent e) {
-        org.bukkit.block.CreatureSpawner spawner = e.getSpawner();
-        if (spawner == null) return;
-        if (spawner.getPersistentDataContainer().has(shardSpawnerKey, org.bukkit.persistence.PersistentDataType.BYTE)) {
-            e.setCancelled(true);
-        }
-    }
+   
     @EventHandler public void join(PlayerJoinEvent e) {
         Player p=e.getPlayer();
         if(!p.hasPlayedBefore() && getConfig().getBoolean("welcome-book",true)) give(p,book());
